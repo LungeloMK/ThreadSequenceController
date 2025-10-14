@@ -15,18 +15,21 @@ public class EatThread implements Runnable{
         
          synchronized (LOE_Pt2.class) {
 
-            while (LOE_Pt2.hasBathed== false) {                
-                try {
+            try {
+                // Wait until bathing is finished
+                while (!LOE_Pt2.isBathed) {
                     LOE_Pt2.class.wait();
-                    System.out.println("Started Eating");
-                    LOE_Pt2.hasBathed =true;
-                    Thread.sleep(1000);
-                    System.out.println("Done Eating");
-                   
-                } catch (InterruptedException ex) {
-                    Logger.getLogger(BathThread.class.getName()).log(Level.SEVERE, null, ex);
                 }
+
+                // Now continue with eating
+                System.out.println("Start eating");
+                Thread.sleep(1000);
+                System.out.println("Done eating");
+            } catch (InterruptedException ex) {
+                Logger.getLogger(EatThread.class.getName()).log(Level.SEVERE, null, ex);
+            }
             }
     }
     
     }}
+
