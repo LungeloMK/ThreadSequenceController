@@ -12,16 +12,25 @@ public class BathThread implements Runnable{
         
         synchronized (LOE_Pt2.class) {
 
-            while (LOE_Pt2.isAwake== false) {                
-                try {
-                    LOE_Pt2.class.wait();
-                    System.out.println("Start Bathing");
-                    LOE_Pt2.hasBathed =true;
-                    System.out.println("Done Bathing");
-                    LOE_Pt2.class.notifyAll();
-                } catch (InterruptedException ex) {
-                    Logger.getLogger(BathThread.class.getName()).log(Level.SEVERE, null, ex);
+ try {
+                // Wait until the person is awake
+                while (!LOE_Pt2.isWake) {
+                    ThreadMainClass.class.wait();
                 }
+
+                // Now continue with bathing
+                System.out.println("Start Bathing");
+                Thread.sleep(1000);
+
+                // Set flag that bathing is done
+                LOE_Pt2.isBathed = true;
+                System.out.println("Done Bathing");
+
+                // Notify the next thread (EatThread)
+                LOE_Pt2.class.notifyAll();
+            } catch (InterruptedException ex) {
+                Logger.getLogger(BathingThread.class.getName()).log(Level.SEVERE, null, ex);
+            }
             }
 
         }
@@ -29,3 +38,4 @@ public class BathThread implements Runnable{
     }
     
 }
+
